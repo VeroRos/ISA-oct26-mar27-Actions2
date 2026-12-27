@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CI/CD con GitHub Actions - EC2</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+    }
+    main {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      padding: 2rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--bg);
+      background: var(--ok);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+    p { color: var(--muted); line-height: 1.6; margin-bottom: 1.25rem; }
+    .meta {
+      background: rgba(15, 23, 42, 0.65);
+      border-radius: 10px;
+      padding: 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">Despliegue activo en EC2</span>
+    <h1>Práctica CI/CD con GitHub Actions</h1>
+    <p>
+      Sitio estático desplegado automáticamente al hacer <code>push</code> a la rama
+      <code>main</code> mediante GitHub Actions hacia una instancia AWS EC2.
+    </p>
+    <div class="meta" id="deploy-info">Cargando información de despliegue...</div>
+  </main>
+
+  <script>
+    const el = document.getElementById("deploy-info");
+    const host = window.location.hostname || "localhost";
+    const now = new Date().toLocaleString("es-EC", { timeZone: "America/Guayaquil" });
+    el.textContent = `Host: ${host} | Consulta: ${now}`;
+  </script>
+</body>
+</html>

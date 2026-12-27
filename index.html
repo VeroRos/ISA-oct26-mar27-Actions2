@@ -3,72 +3,215 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CI/CD con GitHub Actions - EC2</title>
+  <title>Integración de Sistemas y Arquitecturas — Verónica Rosero</title>
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --ok: #22c55e;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #ffffff;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 1.5rem;
+      background: linear-gradient(135deg, #5d6fd3 0%, #6f63c8 45%, #8c55a8 100%);
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1rem;
     }
-    main {
+
+    .container {
       width: 100%;
-      max-width: 680px;
-      background: var(--card);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 14px;
-      padding: 2rem;
+      max-width: 980px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 22px;
+      padding: 2.5rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
     }
+
+    header {
+      text-align: center;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 1.4rem 1.35rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .icon {
+      font-size: 1.6rem;
+      margin-bottom: 0.85rem;
+      display: block;
+    }
+
+    .label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 0.45rem;
+    }
+
+    .value {
+      font-size: 1.15rem;
+      font-weight: 500;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .aws-panel {
+      background: rgba(20, 16, 48, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 1.75rem;
+    }
+
+    .aws-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .aws-header h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
     .badge {
-      display: inline-block;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--bg);
-      background: var(--ok);
-      padding: 0.25rem 0.65rem;
+      padding: 0.35rem 0.85rem;
       border-radius: 999px;
-      margin-bottom: 1rem;
+      background: #16a34a;
+      color: #ffffff;
     }
-    h1 { font-size: 1.6rem; margin-bottom: 0.5rem; }
-    p { color: var(--muted); line-height: 1.6; margin-bottom: 1.25rem; }
-    .meta {
-      background: rgba(15, 23, 42, 0.65);
-      border-radius: 10px;
-      padding: 1rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.9rem;
-      color: var(--accent);
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .aws-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 1.25rem;
     }
   </style>
 </head>
 <body>
-  <main>
-    <span class="badge">Despliegue activo en EC2</span>
-    <h1>Práctica CI/CD con GitHub Actions</h1>
-    <p>
-      Sitio estático desplegado automáticamente al hacer <code>push</code> a la rama
-      <code>main</code> mediante GitHub Actions hacia una instancia AWS EC2.
-    </p>
-    <div class="meta" id="deploy-info">Cargando información de despliegue...</div>
+  <main class="container">
+    <header>
+      <h1>🎓 Integración de Sistemas y Arquitecturas</h1>
+      <p>Estudiante: <strong>Verónica Rosero</strong> · Docente: Pablo Landeta</p>
+    </header>
+
+    <section class="grid-3">
+      <article class="card">
+        <span class="icon">👩🏻‍💻</span>
+        <div class="label">Estudiante</div>
+        <div class="value">Verónica Rosero</div>
+      </article>
+
+      <article class="card">
+        <span class="icon">📚</span>
+        <div class="label">Asignatura</div>
+        <div class="value">Integración de Sistemas y Arquitecturas</div>
+      </article>
+
+      <article class="card">
+        <span class="icon">📅</span>
+        <div class="label">Fecha</div>
+        <div class="value" id="fecha-actual">Cargando fecha...</div>
+      </article>
+    </section>
+
+    <section class="aws-panel">
+      <div class="aws-header">
+        <h2>☁️ Información de la Instancia AWS</h2>
+        <span class="badge">✅ EC2 Activa</span>
+      </div>
+
+      <div class="grid-2">
+        <article class="aws-card">
+          <span class="icon">🖥️</span>
+          <div class="label">Hostname</div>
+          <div class="value">ip-172-31-90-85</div>
+        </article>
+
+        <article class="aws-card">
+          <span class="icon">🆔</span>
+          <div class="label">Instance ID</div>
+          <div class="value">i-01358980c8fefaeb7</div>
+        </article>
+
+        <article class="aws-card">
+          <span class="icon">🌐</span>
+          <div class="label">IP Pública</div>
+          <div class="value" id="ip-publica">52.23.181.222</div>
+        </article>
+
+        <article class="aws-card">
+          <span class="icon">🔒</span>
+          <div class="label">IP Privada</div>
+          <div class="value">172.31.90.85</div>
+        </article>
+      </div>
+    </section>
   </main>
 
   <script>
-    const el = document.getElementById("deploy-info");
-    const host = window.location.hostname || "localhost";
-    const now = new Date().toLocaleString("es-EC", { timeZone: "America/Guayaquil" });
-    el.textContent = `Host: ${host} | Consulta: ${now}`;
+    const fechaEl = document.getElementById("fecha-actual");
+    const hoy = new Date();
+    fechaEl.textContent = hoy.toLocaleDateString("es-EC", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "America/Guayaquil"
+    });
   </script>
 </body>
 </html>
